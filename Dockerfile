@@ -5,7 +5,7 @@ FROM node:20 as builder
 
 # update packages, to reduce risk of vulnerabilities
 # RUN apt-get update && apt-get upgrade -y && apt-get autoclean -y && apt-get autoremove -y
-RUN apt-get update && apt-get upgrade -y && apt-get install -y git && apt-get clean
+RUN git config --global url."https://github.com/".insteadOf "ssh://git@github.com/" && git config --global url."https://github.com/".insteadOf "git@github.com:" && npm install --legacy-peer-deps && npm cache clean --force
 # set a non privileged user to use when running this image
 # RUN groupadd -r nodejs && useradd -g nodejs -s /bin/bash -d /home/nodejs -m nodejs
 # USER nodejs
