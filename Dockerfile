@@ -5,8 +5,7 @@ FROM node:20 as builder
 
 # update packages, to reduce risk of vulnerabilities
 # RUN apt-get update && apt-get upgrade -y && apt-get autoclean -y && apt-get autoremove -y
-RUN apt-get update && apt-get upgrade -y
-
+RUN apt-get update && apt-get upgrade -y && apt-get install -y git && apt-get clean
 # set a non privileged user to use when running this image
 # RUN groupadd -r nodejs && useradd -g nodejs -s /bin/bash -d /home/nodejs -m nodejs
 # USER nodejs
@@ -35,7 +34,7 @@ ENV NPM_CONFIG_LOGLEVEL=warn
 COPY package*.json ./
 
 # install dependencies here, for better reuse of layers
-RUN npm install && npm update && npm cache clean --force
+RUN npm install --legacy-peer-deps && npm cache clean --force
 
 # copy all sources in the container (exclusions in .dockerignore file)
 # COPY --chown=nodejs:nodejs . .
